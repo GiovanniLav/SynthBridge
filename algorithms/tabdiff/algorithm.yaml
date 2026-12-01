@@ -1,0 +1,124 @@
+name:
+  it: "TabDiff (Diffusione Mista)"
+  en: "TabDiff (Mixed-Type Diffusion)"
+backend: python
+entry: adapter.py
+python_env: tabdiff
+authors: ["Giovanni Lavorato"]
+reference: "https://arxiv.org/abs/2410.20626"
+description:
+  it: |
+    **TabDiff** (Shi et al., ICLR 2025, licenza MIT — https://github.com/MinkaiXu/TabDiff)
+    è un modello generativo di diffusione a tempo continuo per dati tabellari misti
+    (numerici e categorici). Combina una diffusione gaussiana EDM per le feature continue
+    con una diffusione discreta mascherata per le categoriche, dotate di schedule del
+    rumore apprendibili per singola colonna.
+  en: |
+    **TabDiff** (Shi et al., ICLR 2025, MIT License — https://github.com/MinkaiXu/TabDiff)
+    is a continuous-time diffusion model for mixed-type tabular data (numerical and
+    categorical). It combines EDM Gaussian diffusion for continuous features with
+    masked discrete diffusion for categorical features, featuring learnable per-column
+    noise schedules.
+
+params:
+  - name: steps
+    label: {it: "Epoche di addestramento", en: "Training epochs"}
+    type: integer
+    default: 600
+    min: 10
+    max: 10000
+    help:
+      it: "Numero di epoche sul dataset (default 600 per prove rapide in aula; alzare a 1500-4000 per qualità massima)."
+      en: "Number of training epochs (600 default for quick runs; increase to 1500-4000 for maximum fidelity)."
+
+  - name: num_timesteps
+    label: {it: "Passi di campionamento", en: "Sampling timesteps"}
+    type: integer
+    default: 50
+    min: 5
+    max: 500
+    help:
+      it: "Numero di passi di denoising durante la generazione dei dati sintetici (50 nel paper)."
+      en: "Number of denoising steps during synthetic data generation (50 in the paper)."
+
+  - name: learnable_schedule
+    label: {it: "Schedule del rumore apprendibile", en: "Learnable noise schedule"}
+    type: logical
+    default: true
+    help:
+      it: "Apprende parametri di rumore dedicati per ciascuna colonna numerica e categorica."
+      en: "Learns dedicated per-column noise schedule parameters for numerical and categorical features."
+
+  - name: batch_size
+    label: {it: "Dimensione batch", en: "Batch size"}
+    type: integer
+    default: 512
+    min: 16
+    max: 8192
+    help:
+      it: "Numero di righe per mini-batch durante l'addestramento."
+      en: "Number of rows per mini-batch during training."
+
+  - name: lr
+    label: {it: "Learning rate", en: "Learning rate"}
+    type: numeric
+    default: 0.001
+    min: 0.00001
+    max: 0.1
+    advanced: true
+    help:
+      it: "Tasso di apprendimento iniziale dell'ottimizzatore AdamW."
+      en: "Initial learning rate for the AdamW optimizer."
+
+  - name: dim_t
+    label: {it: "Dimensione nascosta MLP", en: "Diffusion MLP hidden size"}
+    type: integer
+    default: 256
+    min: 64
+    max: 2048
+    advanced: true
+    help:
+      it: "Dimensione dello strato nascosto del modulo MLPDiffusion (1024 nel paper)."
+      en: "Hidden dimension of the MLPDiffusion backbone (1024 in the paper)."
+
+  - name: num_layers
+    label: {it: "Layer Transformer", en: "Transformer layers"}
+    type: integer
+    default: 2
+    min: 1
+    max: 6
+    advanced: true
+    help:
+      it: "Numero di blocchi Transformer per encoder e decoder di UniModMLP."
+      en: "Number of Transformer blocks in the UniModMLP encoder and decoder."
+
+  - name: d_token
+    label: {it: "Dimensione token", en: "Token embedding size"}
+    type: integer
+    default: 4
+    min: 2
+    max: 32
+    advanced: true
+    help:
+      it: "Dimensione dell'embedding per ciascuna colonna nel Tokenizer."
+      en: "Embedding dimension per column in the Tokenizer."
+
+  - name: stochastic_sampler
+    label: {it: "Campionatore stocastico", en: "Stochastic sampler"}
+    type: logical
+    default: true
+    advanced: true
+    help:
+      it: "Abilita il campionamento stocastico EDM con correzione del secondo ordine."
+      en: "Enables EDM stochastic sampling with second-order correction."
+
+  - name: ema_decay
+    label: {it: "Decadimento EMA", en: "EMA decay"}
+    type: numeric
+    default: 0.997
+    min: 0.9
+    max: 0.9999
+    advanced: true
+    help:
+      it: "Fattore di decadimento per la media mobile esponenziale (EMA) dei pesi."
+      en: "Exponential moving average (EMA) decay rate for model weights."

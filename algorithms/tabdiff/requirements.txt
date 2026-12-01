@@ -1,0 +1,9 @@
+# Dipendenze Python per TabDiff (versioni fissate, compatibili Python 3.10-3.13)
+# Di default installa torch CPU (piu' leggero su Windows senza GPU NVIDIA).
+# Se hai una GPU NVIDIA con CUDA, rimuovi la riga --extra-index-url qui sotto.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.1
+numpy==2.2.6
+pandas==2.2.3
+scikit-learn==1.6.1
+tqdm==4.67.1
