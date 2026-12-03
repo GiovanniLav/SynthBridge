@@ -1,0 +1,6 @@
+data_raw/
+data_clean/
+data_splits/
+data_balanced/
+__pycache__/
+*.pyc

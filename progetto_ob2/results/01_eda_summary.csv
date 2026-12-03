@@ -1,0 +1,6 @@
+dataset,titolo,righe_raw,righe_clean,feature_tot,num_feature,cat_feature,target,classe_min,pct_minoritaria,imbalance_ratio,celle_NA,pct_righe_con_NA,duplicati_raw,pct_outlier_IQR
+adult,Adult Income,32561,32537,14,6,8,income,>50K,24.08,3.15,4262,7.37,24,5.81
+default,Default of Credit Card Clients,30000,29965,23,14,9,default,1,22.12,3.52,0,0.0,35,7.79
+shoppers,Online Shoppers Intention,12330,12205,17,10,7,Revenue,True,15.47,5.46,0,0.0,125,5.01
+magic,MAGIC Gamma Telescope,19020,18905,10,10,0,class,h,35.16,1.84,0,0.0,115,3.69
+bank,Bank Marketing,45211,45211,16,7,9,y,yes,11.7,7.55,52124,82.65,0,3.64
