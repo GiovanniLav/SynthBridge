@@ -1,0 +1,16 @@
+colonna,tipo,metrica,errore
+age,numerica,KST,0.01037304544930654
+fnlwgt,numerica,KST,0.007107457067117462
+education_num,numerica,KST,0.00407238080602404
+capital_gain,numerica,KST,0.007491643935610304
+capital_loss,numerica,KST,0.003918706058626875
+hours_per_week,numerica,KST,0.01932459948518961
+workclass,categorica,TVD,0.00995043989396441
+education,categorica,TVD,0.009105228783280201
+marital_status,categorica,TVD,0.011371931307387926
+occupation,categorica,TVD,0.010834069691497944
+relationship,categorica,TVD,0.0137538898920435
+race,categorica,TVD,0.008682623227938085
+sex,categorica,TVD,0.0035345191901341166
+native_country,categorica,TVD,0.006608014138076744
+income,categorica,TVD,0.0012293979791770798

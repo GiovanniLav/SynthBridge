@@ -1,0 +1,5 @@
+dataset,preprocessing,shape_err_pct,trend_err_pct,c2st_score
+adult,Pulito (NA+Outlier),0.85,1.69,0.9957
+adult,Grezzo (con NA/Outlier),0.77,1.48,1.0
+default,Pulito (NA+Outlier),1.16,0.88,0.9676
+default,Grezzo (con NA/Outlier),1.17,1.23,1.0

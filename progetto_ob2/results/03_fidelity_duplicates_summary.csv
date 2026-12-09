@@ -1,0 +1,6 @@
+dataset,titolo,shape_err_pct,ks_err_pct,tvd_err_pct,trend_err_pct,pearson_diff,c2st_score,num_range_cov_pct,cat_cov_pct,dup_full_interni_pct,dup_full_vs_reali_pct,dup_min_interni_pct,dup_min_vs_reali_pct,dcr_pct
+adult,Adult Income,0.85,0.87,0.83,1.69,0.0091,0.9957,100.0,99.74,0.0,0.008,0.0,0.007,50.12
+default,Default Credit Card,1.16,1.41,0.8,0.88,0.0118,0.9676,100.0,99.0,0.025,0.083,0.075,0.082,52.25
+shoppers,Online Shoppers,1.51,2.11,0.75,1.4,0.0145,0.9813,100.0,100.0,0.317,0.727,0.0,0.0,51.45
+magic,MAGIC Gamma,1.01,1.03,0.81,0.58,0.0116,1.0,100.0,100.0,0.0,0.0,0.0,0.0,50.05
+bank,Bank Marketing,0.61,0.82,0.47,1.08,0.0186,0.9872,100.0,100.0,0.0,0.0,0.0,0.0,51.2

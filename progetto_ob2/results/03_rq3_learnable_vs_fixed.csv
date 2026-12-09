@@ -1,0 +1,5 @@
+dataset,variante,shape_err_pct,trend_err_pct,c2st_score
+adult,TabDiff-Learnable,0.85,1.69,0.9957
+adult,TabDiff-Fixed,0.66,1.38,1.0
+shoppers,TabDiff-Learnable,1.51,1.4,0.9813
+shoppers,TabDiff-Fixed,1.46,1.53,1.0
